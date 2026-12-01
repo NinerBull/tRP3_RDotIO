@@ -14,10 +14,19 @@ https://github.com/RaiderIO/raiderio-addon
 local _, L = ...;
 
 local TRP3RIO_Frame = CreateFrame("Frame")
-TRP3RIO_Frame:RegisterEvent("PLAYER_LOGIN")
-TRP3RIO_Frame:RegisterEvent("PLAYER_LOGOUT")
-TRP3RIO_Frame:RegisterEvent("PLAYER_ENTERING_WORLD")
-TRP3RIO_Frame:RegisterEvent("MODIFIER_STATE_CHANGED")
+
+local eventRegisterArray = {
+	"PLAYER_LOGIN",
+	"PLAYER_LOGOUT",
+	"PLAYER_ENTERING_WORLD",
+	"MODIFIER_STATE_CHANGED"
+}
+
+for _, thisEvent in pairs(eventRegisterArray) do
+	if (C_EventUtils.IsEventValid(thisEvent)) then
+		TRP3RIO_Frame:RegisterEvent(thisEvent)
+	end
+end
 
 
 TRP3RIO_Frame.IgnoreTooltip = false
